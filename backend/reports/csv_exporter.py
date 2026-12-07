@@ -1,5 +1,5 @@
 """
-CSV Report Exporter for SEO Insight Audit Findings.
+CSV Report Exporter for SEO Pulse Audit Findings.
 """
 
 import csv
@@ -13,7 +13,7 @@ def generate_csv_report(audit_data: dict) -> str:
     writer = csv.writer(output, quoting=csv.QUOTE_MINIMAL)
 
     # Header metadata rows
-    writer.writerow(["# SEO Insight - Audit Findings Export"])
+    writer.writerow(["# SEO Pulse - Audit Findings Export"])
     writer.writerow(["# Target URL", audit_data.get("target_url", "")])
     writer.writerow(["# Audit Date", audit_data.get("timestamp", "")])
     writer.writerow(["# Pages Scanned", audit_data.get("pages_scanned", 0)])

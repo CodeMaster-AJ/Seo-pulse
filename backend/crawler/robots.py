@@ -9,7 +9,7 @@ from .ssrf import validate_url_ssrf
 
 
 class RobotsHandler:
-    def __init__(self, base_url: str, user_agent: str = "SEOInsightBot/1.0", allow_test_local: bool = False):
+    def __init__(self, base_url: str, user_agent: str = "SEOPulseBot/1.0", allow_test_local: bool = False):
         self.base_url = base_url
         self.user_agent = user_agent
         self.allow_test_local = allow_test_local

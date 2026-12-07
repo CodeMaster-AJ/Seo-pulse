@@ -128,20 +128,20 @@ export default function AuditForm({
                   onChange={(e) => setMaxPages(parseInt(e.target.value, 10))}
                   style={{ width: '100%', cursor: 'pointer' }}
                 />
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: '#64748b' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: '#9aa0ab' }}>
                   <span>3 pages</span>
                   <span>12 (recommended)</span>
                   <span>25 max</span>
                 </div>
               </div>
-              <div style={{ fontSize: '0.8rem', color: '#64748b', display: 'flex', alignItems: 'center' }}>
+              <div style={{ fontSize: '0.8rem', color: '#9aa0ab', display: 'flex', alignItems: 'center' }}>
                 Restricted to submitted domain. Obeys robots.txt, applies 8s request timeout, and prevents request storms.
               </div>
             </div>
           )}
 
           <div className="security-notice">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 600, color: '#1e40af', marginBottom: '0.2rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 600, color: '#5aa9e6', marginBottom: '0.2rem' }}>
               <Lock size={14} />
               Responsible Crawling &amp; SSRF Safeguards
             </div>
@@ -170,8 +170,8 @@ export default function AuditForm({
         <div className="recent-audits-section">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <History size={18} color="#2563eb" />
-              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0f172a' }}>
+              <History size={18} color="#c8102e" />
+              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#f2f3f5' }}>
                 Previously Audited Websites ({history.length})
               </h3>
             </div>
@@ -188,14 +188,14 @@ export default function AuditForm({
           <div className="recent-audits-grid">
             {history.slice(0, 3).map((item) => {
               const score = item.health_score ?? 0;
-              let scoreColor = '#16a34a';
-              let scoreBg = '#f0fdf4';
+              let scoreColor = '#22c55e';
+              let scoreBg = 'rgba(34, 197, 94, 0.12)';
               if (score < 60) {
-                scoreColor = '#dc2626';
-                scoreBg = '#fef2f2';
+                scoreColor = '#ef4444';
+                scoreBg = 'rgba(239, 68, 68, 0.12)';
               } else if (score < 80) {
-                scoreColor = '#d97706';
-                scoreBg = '#fffbeb';
+                scoreColor = '#f59e0b';
+                scoreBg = 'rgba(245, 158, 11, 0.12)';
               }
 
               return (
@@ -206,10 +206,10 @@ export default function AuditForm({
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
                     <div>
-                      <div style={{ fontWeight: 700, fontSize: '0.95rem', color: '#0f172a', marginBottom: '0.2rem' }}>
+                      <div style={{ fontWeight: 700, fontSize: '0.95rem', color: '#f2f3f5', marginBottom: '0.2rem' }}>
                         {item.domain}
                       </div>
-                      <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
+                      <div style={{ fontSize: '0.75rem', color: '#9aa0ab' }}>
                         {item.timestamp?.split(' ')[0]}
                       </div>
                     </div>
@@ -232,9 +232,9 @@ export default function AuditForm({
                     </div>
                   </div>
 
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.75rem', color: '#64748b', borderTop: '1px solid #f1f5f9', paddingTop: '0.6rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.75rem', color: '#9aa0ab', borderTop: '1px solid #2a2e37', paddingTop: '0.6rem' }}>
                     <span>{item.pages_scanned} pages • {item.total_issues} issues</span>
-                    <span style={{ color: '#2563eb', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
+                    <span style={{ color: '#c8102e', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
                       Open <ArrowRight size={12} />
                     </span>
                   </div>

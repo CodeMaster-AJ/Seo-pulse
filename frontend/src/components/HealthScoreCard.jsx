@@ -16,21 +16,21 @@ export default function HealthScoreCard({ healthScore, pagesScanned }) {
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (score / 100) * circumference;
 
-  let strokeColor = '#16a34a';
+  let strokeColor = '#22c55e';
   let badgeClass = 'badge-low';
-  let glowColor = 'rgba(22, 163, 74, 0.2)';
+  let glowColor = 'rgba(34, 197, 94, 0.2)';
 
   if (score >= 80) {
-    strokeColor = '#16a34a';
-    glowColor = 'rgba(22, 163, 74, 0.25)';
+    strokeColor = '#22c55e';
+    glowColor = 'rgba(34, 197, 94, 0.25)';
     badgeClass = 'score-pill-excellent';
   } else if (score >= 60) {
-    strokeColor = '#d97706';
-    glowColor = 'rgba(217, 119, 6, 0.25)';
+    strokeColor = '#f59e0b';
+    glowColor = 'rgba(245, 158, 11, 0.25)';
     badgeClass = 'score-pill-good';
   } else {
-    strokeColor = '#dc2626';
-    glowColor = 'rgba(220, 38, 38, 0.25)';
+    strokeColor = '#ef4444';
+    glowColor = 'rgba(239, 68, 68, 0.25)';
     badgeClass = 'score-pill-poor';
   }
 
@@ -43,7 +43,7 @@ export default function HealthScoreCard({ healthScore, pagesScanned }) {
             cx={center}
             cy={center}
             r={radius}
-            stroke="#f1f5f9"
+            stroke="#2a2e37"
             strokeWidth={strokeWidth}
             fill="transparent"
           />
@@ -66,7 +66,7 @@ export default function HealthScoreCard({ healthScore, pagesScanned }) {
           <div className="score-number" style={{ color: strokeColor }}>
             {score}
           </div>
-          <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase' }}>
+          <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#9aa0ab', textTransform: 'uppercase' }}>
             Out of 100
           </span>
         </div>
@@ -76,7 +76,7 @@ export default function HealthScoreCard({ healthScore, pagesScanned }) {
         {rating}
       </div>
 
-      <div style={{ fontSize: '0.875rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.35rem' }}>
+      <div style={{ fontSize: '0.875rem', fontWeight: 700, color: '#f2f3f5', marginBottom: '0.35rem' }}>
         Technical SEO Health Score
       </div>
 
@@ -99,7 +99,7 @@ export default function HealthScoreCard({ healthScore, pagesScanned }) {
         </div>
       )}
 
-      <div style={{ marginTop: '0.75rem', fontSize: '0.72rem', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+      <div style={{ marginTop: '0.75rem', fontSize: '0.72rem', color: '#9aa0ab', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
         <Info size={12} />
         Represents technical crawl health, not guaranteed search rankings.
       </div>

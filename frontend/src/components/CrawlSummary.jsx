@@ -18,32 +18,32 @@ export default function CrawlSummary({ crawledUrls = [] }) {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <LinkIcon size={18} color="#2563eb" />
-          <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#0f172a' }}>
+          <LinkIcon size={18} color="#c8102e" />
+          <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#f2f3f5' }}>
             Crawled Page Inventory ({crawledUrls.length} pages)
           </h3>
         </div>
         <button
           type="button"
-          style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b' }}
+          style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#9aa0ab' }}
         >
           {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
         </button>
       </div>
 
       {isOpen && (
-        <div style={{ marginTop: '1rem', borderTop: '1px solid #e2e8f0', paddingTop: '1rem' }}>
+        <div style={{ marginTop: '1rem', borderTop: '1px solid #2a2e37', paddingTop: '1rem' }}>
           <div className="crawl-list">
             {crawledUrls.map((p, idx) => {
               const code = p.status_code || 0;
-              let statusBg = '#f0fdf4';
-              let statusColor = '#166534';
+              let statusBg = 'rgba(34, 197, 94, 0.12)';
+              let statusColor = '#22c55e';
               if (code >= 400 || p.error) {
-                statusBg = '#fef2f2';
-                statusColor = '#991b1b';
+                statusBg = 'rgba(239, 68, 68, 0.12)';
+                statusColor = '#ef4444';
               } else if (code >= 300) {
-                statusBg = '#eff6ff';
-                statusColor = '#1d4ed8';
+                statusBg = 'rgba(90, 169, 230, 0.12)';
+                statusColor = '#5aa9e6';
               }
 
               return (
@@ -52,7 +52,7 @@ export default function CrawlSummary({ crawledUrls = [] }) {
                     {p.url}
                   </span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <span style={{ fontSize: '0.75rem', color: '#64748b' }}>
+                    <span style={{ fontSize: '0.75rem', color: '#9aa0ab' }}>
                       {p.response_time_ms}ms
                     </span>
                     <span style={{

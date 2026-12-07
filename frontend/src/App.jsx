@@ -182,8 +182,8 @@ export default function App() {
               width: '54px',
               height: '54px',
               borderRadius: '50%',
-              background: '#fef2f2',
-              color: '#dc2626',
+              background: 'rgba(239, 68, 68, 0.12)',
+              color: '#ef4444',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -191,10 +191,10 @@ export default function App() {
             }}>
               <AlertTriangle size={28} />
             </div>
-            <h2 style={{ fontSize: '1.4rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.75rem' }}>
+            <h2 style={{ fontSize: '1.4rem', fontWeight: 700, color: '#f2f3f5', marginBottom: '0.75rem' }}>
               Audit Interrupted
             </h2>
-            <p style={{ color: '#64748b', fontSize: '0.95rem', marginBottom: '1.75rem', lineHeight: 1.6 }}>
+            <p style={{ color: '#9aa0ab', fontSize: '0.95rem', marginBottom: '1.75rem', lineHeight: 1.6 }}>
               {errorMessage}
             </p>
             <div style={{ display: 'flex', justifyContent: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
@@ -238,7 +238,7 @@ export default function App() {
                     {auditResult.target_url}
                     <ExternalLink size={13} style={{ marginLeft: '4px', verticalAlign: 'middle' }} />
                   </a>
-                  <span style={{ color: '#94a3b8', margin: '0 0.5rem' }}>•</span>
+                  <span style={{ color: '#9aa0ab', margin: '0 0.5rem' }}>•</span>
                   <span>{auditResult.timestamp}</span>
                 </div>
               </div>
@@ -292,8 +292,12 @@ export default function App() {
 
       <footer className="app-footer">
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
-          <span>SEO Insight — Website SEO Audit &amp; Fix Prioritizer • Internship Assessment</span>
-          <span>SQLite Database Persistence Active</span>
+<span>
+  SEO Pulse — Website SEO Audit &amp; Fix Prioritizer • Semester 5 Capstone Project by{' '}
+  <span style={{ color: '#ef4444', fontWeight: '600' }}>
+    Amandeep Singh Jadhav
+  </span>
+</span>          <span>SQLite Database Persistence Active</span>
         </div>
       </footer>
     </div>

@@ -32,7 +32,7 @@ export default function IssueDetailModal({ issue, onClose }) {
                 Priority Score: {issue.priority_score}/100
               </span>
             </div>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a' }}>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#f2f3f5' }}>
               {issue.title}
             </h2>
           </div>
@@ -45,7 +45,7 @@ export default function IssueDetailModal({ issue, onClose }) {
           <div className="modal-section">
             <div className="modal-section-title">Affected Page URL</div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', wordBreak: 'break-all' }}>
-              <code style={{ fontSize: '0.85rem', color: '#0f172a', background: '#f1f5f9', padding: '0.35rem 0.65rem', borderRadius: '4px', flex: 1 }}>
+              <code style={{ fontSize: '0.85rem', color: '#f2f3f5', background: '#1e2128', padding: '0.35rem 0.65rem', borderRadius: '4px', flex: 1 }}>
                 {issue.affected_url}
               </code>
               <a
@@ -53,7 +53,7 @@ export default function IssueDetailModal({ issue, onClose }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Open page in new window"
-                style={{ color: '#2563eb', padding: '0.3rem', borderRadius: '4px' }}
+                style={{ color: '#c8102e', padding: '0.3rem', borderRadius: '4px' }}
               >
                 <ExternalLink size={16} />
               </a>
@@ -69,7 +69,7 @@ export default function IssueDetailModal({ issue, onClose }) {
 
           <div className="modal-section">
             <div className="modal-section-title" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-              <AlertTriangle size={14} color="#d97706" />
+              <AlertTriangle size={14} color="#f59e0b" />
               Why It Matters (Search &amp; User Experience Impact)
             </div>
             <div className="impact-box">
@@ -80,7 +80,7 @@ export default function IssueDetailModal({ issue, onClose }) {
           <div className="modal-section">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
               <div className="modal-section-title" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', margin: 0 }}>
-                <Wrench size={14} color="#16a34a" />
+                <Wrench size={14} color="#22c55e" />
                 Actionable Fix Guidance
               </div>
               <button
@@ -90,7 +90,7 @@ export default function IssueDetailModal({ issue, onClose }) {
                 onClick={handleCopyFix}
                 title="Copy suggested fix to clipboard"
               >
-                {copied ? <Check size={13} color="#16a34a" /> : <Copy size={13} />}
+                {copied ? <Check size={13} color="#22c55e" /> : <Copy size={13} />}
                 {copied ? 'Copied!' : 'Copy Fix'}
               </button>
             </div>

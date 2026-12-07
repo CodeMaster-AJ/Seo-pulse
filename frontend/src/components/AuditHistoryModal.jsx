@@ -48,15 +48,15 @@ export default function AuditHistoryModal({
   };
 
   const getScoreColor = (score) => {
-    if (score >= 80) return '#16a34a';
-    if (score >= 60) return '#d97706';
-    return '#dc2626';
+    if (score >= 80) return '#22c55e';
+    if (score >= 60) return '#f59e0b';
+    return '#ef4444';
   };
 
   const getScoreBg = (score) => {
-    if (score >= 80) return '#f0fdf4';
-    if (score >= 60) return '#fffbeb';
-    return '#fef2f2';
+    if (score >= 80) return 'rgba(34, 197, 94, 0.12)';
+    if (score >= 60) return 'rgba(245, 158, 11, 0.12)';
+    return 'rgba(239, 68, 68, 0.12)';
   };
 
   return (
@@ -68,14 +68,14 @@ export default function AuditHistoryModal({
       >
         <div className="modal-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <div style={{ background: '#eff6ff', color: '#2563eb', padding: '0.5rem', borderRadius: '8px' }}>
+            <div style={{ background: 'rgba(200, 16, 46, 0.14)', color: '#c8102e', padding: '0.5rem', borderRadius: '8px' }}>
               <History size={20} />
             </div>
             <div>
-              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a' }}>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#f2f3f5' }}>
                 Audited Reports Database
               </h2>
-              <p style={{ fontSize: '0.8rem', color: '#64748b' }}>
+              <p style={{ fontSize: '0.8rem', color: '#9aa0ab' }}>
                 {history.length} saved audit report{history.length !== 1 ? 's' : ''} stored in SQLite
               </p>
             </div>
@@ -85,7 +85,7 @@ export default function AuditHistoryModal({
           </button>
         </div>
 
-        <div style={{ padding: '1rem 1.5rem', borderBottom: '1px solid #e2e8f0', background: '#f8fafc' }}>
+        <div style={{ padding: '1rem 1.5rem', borderBottom: '1px solid #2a2e37', background: '#16181d' }}>
           <div className="search-box" style={{ maxWidth: '100%' }}>
             <Search size={16} className="search-icon" />
             <input
@@ -101,8 +101,8 @@ export default function AuditHistoryModal({
 
         <div className="modal-body" style={{ maxHeight: '65vh', overflowY: 'auto', padding: '1.25rem 1.5rem' }}>
           {filteredHistory.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '3rem 1rem', color: '#64748b' }}>
-              <History size={40} style={{ color: '#cbd5e1', marginBottom: '0.75rem' }} />
+            <div style={{ textAlign: 'center', padding: '3rem 1rem', color: '#9aa0ab' }}>
+              <History size={40} style={{ color: '#5c6470', marginBottom: '0.75rem' }} />
               <p style={{ fontWeight: 600 }}>No audited reports found.</p>
               <p style={{ fontSize: '0.85rem' }}>Run an audit to automatically save findings in the database.</p>
             </div>
@@ -147,7 +147,7 @@ export default function AuditHistoryModal({
                       {/* Site Details */}
                       <div style={{ flex: 1, minWidth: '220px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.2rem' }}>
-                          <span style={{ fontWeight: 700, fontSize: '1rem', color: '#0f172a' }}>
+                          <span style={{ fontWeight: 700, fontSize: '1rem', color: '#f2f3f5' }}>
                             {item.domain}
                           </span>
                           {item.is_sample ? (
@@ -155,21 +155,21 @@ export default function AuditHistoryModal({
                           ) : null}
                         </div>
 
-                        <div style={{ fontSize: '0.8rem', color: '#64748b', wordBreak: 'break-all', marginBottom: '0.4rem' }}>
+                        <div style={{ fontSize: '0.8rem', color: '#9aa0ab', wordBreak: 'break-all', marginBottom: '0.4rem' }}>
                           {item.target_url}
                         </div>
 
                         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
-                          <span style={{ fontSize: '0.75rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+                          <span style={{ fontSize: '0.75rem', color: '#9aa0ab', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                             <Calendar size={12} />
                             {item.timestamp?.split(' ')[0] || item.created_at?.split('T')[0]}
                           </span>
-                          <span style={{ color: '#cbd5e1' }}>•</span>
-                          <span style={{ fontSize: '0.75rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+                          <span style={{ color: '#5c6470' }}>•</span>
+                          <span style={{ fontSize: '0.75rem', color: '#9aa0ab', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                             <Layers size={12} />
                             {item.pages_scanned} pages
                           </span>
-                          <span style={{ color: '#cbd5e1' }}>•</span>
+                          <span style={{ color: '#5c6470' }}>•</span>
                           {/* Issue counts */}
                           <div style={{ display: 'flex', gap: '0.35rem' }}>
                             {item.critical_count > 0 && (
@@ -213,7 +213,7 @@ export default function AuditHistoryModal({
                       <button
                         type="button"
                         className="btn btn-secondary"
-                        style={{ padding: '0.4rem 0.6rem', color: '#dc2626' }}
+                        style={{ padding: '0.4rem 0.6rem', color: '#ff4d5e' }}
                         title="Delete audit"
                         disabled={deletingId === item.id}
                         onClick={(e) => handleDelete(e, item.id)}

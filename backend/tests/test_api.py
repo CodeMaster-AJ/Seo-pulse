@@ -20,7 +20,7 @@ from main import (
 def test_health_check_handler():
     res = health_check()
     assert res["status"] == "ok"
-    assert res["app"] == "SEO Insight API"
+    assert res["app"] == "SEO Pulse API"
 
 
 def test_sample_audit_handler():
@@ -53,7 +53,7 @@ def test_csv_export_handler():
     resp = export_audit_csv("sample-audit-acme-2025")
     assert resp.media_type == "text/csv"
     content = resp.body.decode("utf-8")
-    assert "SEO Insight - Audit Findings Export" in content
+    assert "SEO Pulse - Audit Findings Export" in content
     assert "Missing or Empty Title Tag" in content
 
 
@@ -61,7 +61,7 @@ def test_html_export_handler():
     resp = export_audit_html("sample-audit-acme-2025")
     assert resp.media_type == "text/html"
     content = resp.body.decode("utf-8")
-    assert "SEO Insight Audit Report" in content
+    assert "SEO Pulse Audit Report" in content
     assert "Technical SEO Health Evaluation" in content
 
 

@@ -17,7 +17,7 @@ export default function Header({
             <ShieldCheck size={22} />
           </div>
           <div className="brand-title">
-            SEO <span>Insight</span>
+            SEO <span>Pulse</span>
             <span className="brand-tag">Audit &amp; Prioritizer</span>
           </div>
         </div>

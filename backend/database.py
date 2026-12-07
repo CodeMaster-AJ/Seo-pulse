@@ -10,7 +10,7 @@ import sqlite3
 from typing import Optional
 from urllib.parse import urlparse
 
-DB_PATH = Path(__file__).parent / "seo_insight.db"
+DB_PATH = Path(__file__).parent / "seo_pulse.db"
 SAMPLE_JSON_PATH = Path(__file__).parent / "sample_data" / "sample_audit.json"
 
 

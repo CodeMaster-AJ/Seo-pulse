@@ -19,7 +19,7 @@ export default function AuditProgress({ statusData, onCancel }) {
       <p className="progress-detail">{statusMsg}</p>
 
       {currentUrl && (
-        <div style={{ fontSize: '0.8rem', color: '#64748b', marginBottom: '1rem', wordBreak: 'break-all' }}>
+        <div style={{ fontSize: '0.8rem', color: '#9aa0ab', marginBottom: '1rem', wordBreak: 'break-all' }}>
           <strong>Scanning:</strong> <code>{currentUrl}</code>
         </div>
       )}
@@ -34,11 +34,11 @@ export default function AuditProgress({ statusData, onCancel }) {
           <div className="stat-item-label">Pages Discovered</div>
         </div>
         <div>
-          <div className="stat-item-num" style={{ color: '#2563eb' }}>{scanned}</div>
+          <div className="stat-item-num" style={{ color: '#c8102e' }}>{scanned}</div>
           <div className="stat-item-label">Pages Scanned</div>
         </div>
         <div>
-          <div className="stat-item-num" style={{ color: failures > 0 ? '#dc2626' : '#64748b' }}>
+          <div className="stat-item-num" style={{ color: failures > 0 ? '#ff4d5e' : '#9aa0ab' }}>
             {failures}
           </div>
           <div className="stat-item-label">Request Errors</div>

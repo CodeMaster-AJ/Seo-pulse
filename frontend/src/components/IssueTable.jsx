@@ -150,12 +150,12 @@ export default function IssueTable({ issues = [], onSelectIssue }) {
         </div>
       </div>
 
-      <div style={{ padding: '0.65rem 1.5rem', background: '#f8fafc', fontSize: '0.8rem', color: '#64748b', display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #e2e8f0' }}>
+      <div style={{ padding: '0.65rem 1.5rem', background: '#16181d', fontSize: '0.8rem', color: '#9aa0ab', display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #2a2e37' }}>
         <span>Showing <strong>{filteredIssues.length}</strong> of <strong>{issues.length}</strong> prioritized findings</span>
         {searchTerm && (
           <button
             onClick={() => setSearchTerm('')}
-            style={{ background: 'none', border: 'none', color: '#2563eb', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600 }}
+            style={{ background: 'none', border: 'none', color: '#c8102e', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600 }}
           >
             Reset Search
           </button>
@@ -176,7 +176,7 @@ export default function IssueTable({ issues = [], onSelectIssue }) {
           <tbody>
             {filteredIssues.length === 0 ? (
               <tr>
-                <td colSpan="5" style={{ textAlign: 'center', padding: '3.5rem 1rem', color: '#64748b' }}>
+                <td colSpan="5" style={{ textAlign: 'center', padding: '3.5rem 1rem', color: '#9aa0ab' }}>
                   No SEO findings matched your filter or search criteria.
                 </td>
               </tr>
@@ -199,7 +199,7 @@ export default function IssueTable({ issues = [], onSelectIssue }) {
                       <div className="table-issue-title">{item.title}</div>
                       <span className="badge badge-category">{item.category}</span>
                       {item.affected_count > 1 && (
-                        <span style={{ fontSize: '0.75rem', color: '#64748b', marginLeft: '0.5rem' }}>
+                        <span style={{ fontSize: '0.75rem', color: '#9aa0ab', marginLeft: '0.5rem' }}>
                           ({item.affected_count} occurrences)
                         </span>
                       )}

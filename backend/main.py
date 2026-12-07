@@ -1,5 +1,5 @@
 """
-FastAPI Backend Application for SEO Insight — Website SEO Audit & Fix Prioritizer.
+FastAPI Backend Application for SEO Pulse — Website SEO Audit & Fix Prioritizer. Project created for Semester 5 Capstone Project by Amandeep Singh Jadhav.
 With SQLite database persistence for audit history and reports.
 """
 
@@ -24,8 +24,8 @@ from reports.html_exporter import generate_html_report
 from database import init_db, save_audit, get_audit_by_id, get_audit_history, delete_audit_by_id
 
 app = FastAPI(
-    title="SEO Insight API",
-    description="Website SEO Audit & Fix Prioritizer API with Database History",
+    title="SEO Pulse API",
+    description="SEO Pulse API for Website SEO Audit & Fix Prioritization — Project created for Semester 5 Capstone Project by Amandeep Singh Jadhav",
     version="1.1.0"
 )
 
@@ -142,7 +142,7 @@ def execute_audit_task(audit_id: str, target_url: str, max_pages: int, allow_tes
 
 @app.get("/api/health")
 def health_check():
-    return {"status": "ok", "app": "SEO Insight API", "version": "1.1.0"}
+    return {"status": "ok", "app": "SEO Pulse API", "version": "1.1.0"}
 
 
 @app.get("/api/audits/history")

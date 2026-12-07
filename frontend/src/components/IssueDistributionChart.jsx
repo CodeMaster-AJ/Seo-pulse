@@ -7,10 +7,10 @@ export default function IssueDistributionChart({ healthScore }) {
   const total = healthScore?.total_issues || 1;
 
   const severityConfigs = [
-    { key: 'Critical', label: 'Critical', color: '#dc2626', count: sevCounts['Critical'] || 0 },
-    { key: 'High', label: 'High Priority', color: '#ea580c', count: sevCounts['High'] || 0 },
-    { key: 'Medium', label: 'Medium Priority', color: '#2563eb', count: sevCounts['Medium'] || 0 },
-    { key: 'Low', label: 'Low Priority', color: '#64748b', count: sevCounts['Low'] || 0 },
+    { key: 'Critical', label: 'Critical', color: '#ff4d5e', count: sevCounts['Critical'] || 0 },
+    { key: 'High', label: 'High Priority', color: '#ff9f43', count: sevCounts['High'] || 0 },
+    { key: 'Medium', label: 'Medium Priority', color: '#f5c542', count: sevCounts['Medium'] || 0 },
+    { key: 'Low', label: 'Low Priority', color: '#5aa9e6', count: sevCounts['Low'] || 0 },
   ];
 
   const categories = Object.entries(catCounts).map(([cat, count]) => ({
@@ -23,7 +23,7 @@ export default function IssueDistributionChart({ healthScore }) {
     <div className="charts-grid">
       <div className="card chart-card">
         <h3>
-          <BarChart3 size={18} color="#2563eb" />
+          <BarChart3 size={18} color="#c8102e" />
           Findings by Severity Level
         </h3>
         {severityConfigs.map((item) => {
@@ -50,19 +50,19 @@ export default function IssueDistributionChart({ healthScore }) {
 
       <div className="card chart-card">
         <h3>
-          <PieChart size={18} color="#2563eb" />
+          <PieChart size={18} color="#c8102e" />
           Issues by SEO Domain Category
         </h3>
         {categories.length === 0 ? (
-          <div style={{ color: '#64748b', fontSize: '0.85rem' }}>No issues found.</div>
+          <div style={{ color: '#9aa0ab', fontSize: '0.85rem' }}>No issues found.</div>
         ) : (
           categories.map((cat, idx) => {
-            const colors = ['#2563eb', '#0284c7', '#0d9488', '#d97706', '#64748b'];
+            const colors = ['#c8102e', '#ff4d5e', '#ff9f43', '#f5c542', '#5aa9e6'];
             const barColor = colors[idx % colors.length];
             return (
               <div key={cat.name} className="dist-bar-row">
                 <div className="dist-bar-meta">
-                  <span style={{ color: '#1e293b' }}>{cat.name}</span>
+                  <span style={{ color: '#f2f3f5' }}>{cat.name}</span>
                   <span>{cat.count} ({cat.percent}%)</span>
                 </div>
                 <div className="dist-bar-track">

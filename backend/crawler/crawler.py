@@ -50,7 +50,7 @@ class WebsiteCrawler:
         start_url: str,
         max_pages: int = 15,
         timeout: float = 8.0,
-        user_agent: str = "SEOInsightBot/1.0 (+https://seoinsight.local/bot)",
+        user_agent: str = "SEOPulseBot/1.0 (+https://seopulse.local/bot)",
         allow_test_local: bool = False,
     ):
         self.start_url = start_url.strip()
